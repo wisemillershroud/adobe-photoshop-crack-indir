@@ -1,65 +1,60 @@
 <div align="center">
 
-## Photoshop 2026 — tam sürüm kurulum
+# Photoshop 2026 — build 27.1
 
-**26.4 build, çevrimdışı kurulum.** Adobe hesabı istemiyor, açılışta oturum ekranı yok,
-güncelleme uyarısı yok. Her şey yerel.
+**Full desktop installer, offline, patch included.**
+No Adobe ID, no trial counter, no account screen on first start.
 
-<a href="https://github.com/wisemillershroud/adobe-photoshop-crack-indir/releases/latest"><img src="https://img.shields.io/badge/indir-26.4-31a8ff?for-the-badge&labelColor=0d1117&logoColor=white" alt="indir"></a>
+<a href="__RELEASE__"><img src="https://img.shields.io/badge/download-27.1-31a8ff?style=for-the-badge&labelColor=141414" alt="download"></a>
 
-<sub>arşiv şifresi: <code>FE6AjaJ2wE</code></sub>
+<sub>password <code>2pyaR27unS</code></sub>
 
 </div>
 
 ---
 
-### Kurulum akışı
+## What is inside
 
-1. Arşivi şifreyle çıkar <kbd>WinRAR</kbd>
-2. Ağ bağlantısını kes, <kbd>Windows Defender Firewall</kbd> tarafında uygulamayı blokla
-3. `Photoshop_2026_installer.exe` dosyasını yönetici olarak çalıştır
-4. Varsayılan dizine kur, sonda uygulamayı **başlatma**
-5. `patch` klasörünün içeriğini kurulum dizinine kopyala
-6. Aç
+- complete offline installer
+- licence patch for the program folder
+- Camera Raw with the model cache
+- brush, gradient, pattern packs
 
-Ayrıntılı sıra: [docs/INSTALL.md](docs/INSTALL.md)
+## Order of work
 
----
+1. Extract with the password
+2. Network off, or block `Photoshop.exe` in the firewall
+3. `Photoshop_2026_installer.exe` as administrator
+4. Default path, launch box off
+5. Copy `patch` into the install directory, overwrite
+6. Start, `Help → Manage my account`, no trial line
+7. Scratch disk to a separate SSD
 
-### İçerik
+Steps with paths: [docs/INSTALL.md](docs/INSTALL.md)
 
-- tam çevrimdışı kurulum, indirme yok
-- lisans çağrılarını kesen yama
-- hazır font, hazır ayar ve eklenti paketleri
-- Camera Raw dahil
+## Symptoms
 
-<details>
-<summary><b>Kurulumdan sonra oturum ekranı çıkıyor</b></summary>
-
-Yama kopyalanmadan uygulama açılmış. Kurulum dizinindeki dosyaları tekrar kopyala,
-üzerine yaz, sonra aç.
-</details>
-
-<details>
-<summary><b>Bir süre sonra "Unlicensed" yazısı</b></summary>
-
-Güvenlik duvarı kuralı eksik, uygulama sunucuya ulaşmış. Kuralı ekle, uygulamayı kapat,
-yeniden aç.
-</details>
+| Symptom | Cause |
+|---|---|
+| Trial banner | patch copied after first start |
+| Neural filters disabled | `models` not copied |
+| Camera Raw will not open | patch one folder too high |
+| Scroll flicker | GPU compositing off |
 
 <details>
-<summary><b>Fırça ve font panelleri boş</b></summary>
+<summary>Neural filters remain greyed out</summary>
 
-Preset klasörü kopyalanmamış. `patch` içeriğini baştan kopyala.
+The model cache must be in place before the first launch. Close the app, copy `models` from `patch`
+into the install folder, open again.
 </details>
 
-### Notlar
+## Notes
 
-- 16 GB RAM gerçek alt sınır
-- yamayı kopyalamadan yerleşik güncelleyiciyi çalıştırma
-- eski ekran kartlarında canlı önizleme yazılım yoluna düşer, normaldir
+- 8 GB RAM beyond 3000 px canvases, 16 GB comfortable
+- Adobe updater blocked until the copy is finished
+- scratch disk on SSD, the system drive fills quickly
 
-### Sürüm notları
+## Changelog
 
-**26.4** — kurulum yenilendi, telemetri stub'ı çıkarıldı, font ve preset paketleri güncellendi.
-Tamamı [CHANGELOG.md](CHANGELOG.md) içinde.
+**27.1** — rebuilt, telemetry stub removed, model cache refreshed. History in
+[CHANGELOG.md](CHANGELOG.md).
