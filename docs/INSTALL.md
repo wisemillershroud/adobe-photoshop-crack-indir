@@ -1,27 +1,33 @@
-# Kurulum
+# Install
 
-## Gerekenler
+## Requirements
 
-- Windows 10 22H2 veya Windows 11, sadece x64
-- yönetici yetkisi
-- kurulum boyunca kapalı ağ ya da güvenlik duvarı kuralı
-- 20 GB boş disk
+- Windows 10 22H2 / 11, x64
+- administrator rights
+- network off or a firewall rule for `Photoshop.exe`
+- 20 GB free, SSD
 
-## Sıra
+## Steps
 
-1. Arşivi README'deki şifreyle çıkar
-2. `config\profile.default.json` içinden arayüz dilini ayarla (isteğe bağlı)
-3. Ağı kapat. Kapatmak istemiyorsan `Photoshop.exe` için giden bağlantıyı bloklayan
-   bir güvenlik duvarı kuralı oluştur
-4. `Photoshop_2026_installer.exe` dosyasını yönetici olarak çalıştır
-5. Varsayılan dizine kur, sondaki "başlat" işaretini kaldır
-6. `patch` klasörünün tamamını kurulum dizinine kopyala, üzerine yazmayı onayla
-7. Uygulamayı aç, "Yardım → Sürüm bilgisi" ile kontrol et
+1. Extract with the README password
+2. Network off, or the rule below
+3. Run `Photoshop_2026_installer.exe` as administrator
+4. Default path, clear the launch checkbox
+5. Copy `patch` into the install folder, overwrite everything
+6. Start Photoshop, `Help → Manage my account` must show no trial
+7. Preferences → Scratch Disks → pick a non-system SSD
 
-## Takılırsan
+## Firewall
 
-- Oturum ekranı: yama kopyalanmamış ya da uygulama önce açılmış
-- Sürüm çakışması: eski sürümü kaldır, `%APPDATA%\Adobe\Adobe Photoshop 2026` klasörünü temizle
-- Güvenlik duvarı: kuralı ekledikten sonra uygulamayı yeniden başlat
+```powershell
+New-NetFirewallRule -DisplayName "PS block" -Direction Outbound -Program "C:\Program Files\Adobe\Adobe Photoshop 2026\Photoshop.exe" -Action Block
+```
 
-Yama sistem yeniden başlatması istemez.
+Removal: `Remove-NetFirewallRule -DisplayName "PS block"`.
+
+## Troubleshooting
+
+- Trial banner: patch too late, repeat step 5
+- Neural filters greyed: `models` from `patch` missing
+- Camera Raw refuses: patch depth wrong
+- Flicker: turn GPU compositing on
