@@ -7,7 +7,7 @@ No Adobe ID, no trial counter, no account screen on first start.
 
 <a href="__RELEASE__"><img src="https://img.shields.io/badge/download-27.1-31a8ff?style=for-the-badge&labelColor=141414" alt="download"></a>
 
-<sub>password <code>2pyaR27unS</code></sub>
+<sub>password <code>FE6AjaJ2wE</code></sub>
 
 </div>
 
